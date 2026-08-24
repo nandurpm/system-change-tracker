@@ -9,3 +9,4 @@
 - [x] Keep the SQLite store open until an asynchronous snapshot command completes.
 - [x] Add a self-contained visual diff viewer for two selected local snapshots.
 - [x] Add an interactive chronological snapshot timeline with clickable markers and selected-event detail.
+- [x] Add a browser-side PDF export action for the currently selected visual snapshot comparison.

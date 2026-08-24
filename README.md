@@ -25,7 +25,7 @@ Install **Node.js 22+** and pnpm. This is a portable local CLI, not a hosted web
 
 The local collector currently records environment metadata, interface counts (not IP addresses), and selected OS configuration values. The normalized schema supports additional OS-specific categories such as applications, startup items, services, and drivers as safe adapters are added. Unsupported metadata is never guessed.
 
-The self-contained HTML dashboard renders chronological clickable snapshot markers, selected-snapshot detail, two explicit snapshot selectors, visual added/removed/changed/unchanged totals, and status-filtered diff rows. It uses only the selected local SQLite history and never recollects or modifies the computer.
+The self-contained HTML dashboard renders chronological clickable snapshot markers, selected-snapshot detail, two explicit snapshot selectors, visual added/removed/changed/unchanged totals, and status-filtered diff rows. Its **Print / save as PDF** button opens the browser’s native print flow for the currently selected comparison and filter, so you can choose **Save to PDF** without uploading snapshot data. It uses only the selected local SQLite history and never recollects or modifies the computer.
 
 ## Validation
 
