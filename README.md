@@ -27,6 +27,12 @@ The local collector currently records environment metadata, interface counts (no
 
 The self-contained HTML dashboard renders chronological clickable snapshot markers, selected-snapshot detail, two explicit snapshot selectors, visual added/removed/changed/unchanged totals, and status-filtered diff rows. Its **Print / save as PDF** button opens the browser’s native print flow for the currently selected comparison and filter, so you can choose **Save to PDF** without uploading snapshot data. It uses only the selected local SQLite history and never recollects or modifies the computer.
 
+## Optional public demonstration deployment
+
+The core product remains local-first because a hosted server cannot inspect your computer safely or meaningfully. The optional Render target at <https://system-change-tracker.onrender.com> serves **only a fixed synthetic demonstration**: it never runs `snapshot` or `watch`, reads no host environment metadata, accepts no uploads, and has no local-history access.
+
+For the existing Render web service, use `pnpm install --frozen-lockfile` as the build command and **`pnpm start`** as the start command. The latter binds the platform-provided `PORT` and exposes `/health`. For safety and backwards compatibility, if the old `node src/cli.mjs watch ...` start command remains configured while `PORT` is present, it now serves the same synthetic HTTP dashboard instead of collecting host metadata. The `watch` loop continues to run only locally unless `SYSTEM_CHANGE_TRACKER_ALLOW_HOSTED_WATCH=true` is deliberately set.
+
 ## Validation
 
 ```bash

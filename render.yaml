@@ -1,0 +1,7 @@
+services:
+  - type: web
+    runtime: node
+    name: system-change-tracker
+    buildCommand: pnpm install --frozen-lockfile
+    startCommand: pnpm start
+    autoDeploy: true

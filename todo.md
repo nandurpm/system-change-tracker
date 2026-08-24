@@ -10,3 +10,4 @@
 - [x] Add a self-contained visual diff viewer for two selected local snapshots.
 - [x] Add an interactive chronological snapshot timeline with clickable markers and selected-event detail.
 - [x] Add a browser-side PDF export action for the currently selected visual snapshot comparison.
+- [x] Add a platform-compatible HTTP report start command that binds to the supplied port without running the foreground snapshot loop.
