@@ -20,9 +20,12 @@ Install **Node.js 22+** and pnpm. This is a portable local CLI, not a hosted web
 | Ignore a category/key pattern | `./run-local.sh snapshot --ignore 'environment.*TOKEN*' --db data/changes.sqlite` | `run-local.cmd snapshot --ignore "environment.*TOKEN*" --db data\changes.sqlite` |
 | Compare snapshots | `./run-local.sh diff 1 2 --db data/changes.sqlite` | `run-local.cmd diff 1 2 --db data\changes.sqlite` |
 | Export latest comparison | `./run-local.sh export --format csv --out reports/changes.csv --db data/changes.sqlite` | `run-local.cmd export --format csv --out reports\changes.csv --db data\changes.sqlite` |
+| Export visual diff dashboard | `./run-local.sh export --format html --out reports/changes.html --db data/changes.sqlite` | `run-local.cmd export --format html --out reports\changes.html --db data\changes.sqlite` |
 | Temporary periodic snapshots | `./run-local.sh watch --interval 300 --db data/changes.sqlite` | `run-local.cmd watch --interval 300 --db data\changes.sqlite` |
 
 The local collector currently records environment metadata, interface counts (not IP addresses), and selected OS configuration values. The normalized schema supports additional OS-specific categories such as applications, startup items, services, and drivers as safe adapters are added. Unsupported metadata is never guessed.
+
+The self-contained HTML dashboard renders chronological clickable snapshot markers, selected-snapshot detail, two explicit snapshot selectors, visual added/removed/changed/unchanged totals, and status-filtered diff rows. It uses only the selected local SQLite history and never recollects or modifies the computer.
 
 ## Validation
 
