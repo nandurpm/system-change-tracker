@@ -1,3 +1,10 @@
+/*
+ * ============================================================
+ * FILE: adapters.mjs
+ * PURPOSE: Collects supported platform observations for System Change Tracker and provides explicit safe fallbacks where collection is unavailable.
+ * ============================================================
+ */
+
 import { readFile } from "node:fs/promises";
 import { networkInterfaces, platform, release, arch } from "node:os";
 import { normalizeEntries } from "./normalize.mjs";

@@ -1,3 +1,10 @@
+/*
+ * ============================================================
+ * FILE: normalize.mjs
+ * PURPOSE: Normalizes platform-specific observations into System Change Tracker's stable records and derives summaries or recommendations.
+ * ============================================================
+ */
+
 const SENSITIVE = /(pass(word)?|secret|token|api[_-]?key|credential|cookie|auth)/i;
 export const DEFAULT_CATEGORIES=["environment","network","configuration"];
 export function maskValue(key,value){return SENSITIVE.test(String(key))?"[masked]":String(value??"");}

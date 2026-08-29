@@ -1,3 +1,10 @@
+/*
+ * ============================================================
+ * FILE: change.test.mjs
+ * PURPOSE: Exercises System Change Tracker's domain behavior, validation, persistence, reporting, and safety boundaries with the Node.js test runner.
+ * ============================================================
+ */
+
 import assert from "node:assert/strict";import {mkdtemp,rm} from "node:fs/promises";import {tmpdir} from "node:os";import {join} from "node:path";import test from "node:test";import{diffEntries,maskValue,normalizeEntries}from"../src/normalize.mjs";import{ChangeStore}from"../src/store.mjs";
 import{changeDashboardHtml}from"../src/dashboard.mjs";
 import{demoDashboardHtml,startDemoServer}from"../src/web.mjs";

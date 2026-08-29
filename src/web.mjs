@@ -1,3 +1,10 @@
+/*
+ * ============================================================
+ * FILE: web.mjs
+ * PURPOSE: Runs the local HTTP dashboard for browsing System Change Tracker snapshot history and changes.
+ * ============================================================
+ */
+
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { changeDashboardHtml } from "./dashboard.mjs";

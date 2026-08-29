@@ -1,4 +1,11 @@
 #!/usr/bin/env node
+/*
+ * ============================================================
+ * FILE: cli.mjs
+ * PURPOSE: Implements System Change Tracker's command-line interface and coordinates validation, persistence, report generation, and local serving.
+ * ============================================================
+ */
+
 import { mkdir, readFile, writeFile } from "node:fs/promises";import { dirname,resolve } from "node:path";import { collectLocal } from "./adapters.mjs";import { DEFAULT_CATEGORIES,diffEntries,normalizeEntries } from "./normalize.mjs";import { ChangeStore } from "./store.mjs";import { changeDashboardHtml } from "./dashboard.mjs";import { startDemoServer } from "./web.mjs";
 const usage=`System Change Tracker — read-only local metadata diffs\n\nUsage:\n  system-change-tracker snapshot [--categories environment,network,configuration] [--ignore PATTERN] [--demo] [--db PATH]\n  system-change-tracker timeline [--db PATH]\n  system-change-tracker diff <older-id> <newer-id> [--db PATH]\n  system-change-tracker export --format json|csv|html --out PATH [--db PATH]\n  system-change-tracker watch --interval 300 [--db PATH]`;
 function parse(args){const values=new Map(),flags=new Set(),positional=[];for(let i=0;i<args.length;i+=1){const token=args[i];if(!token.startsWith("--")){positional.push(token);continue;}if(token==="--demo"){flags.add(token);continue;}const[key,inline]=token.split("=",2);values.set(key,inline??args[++i]);}return{values,flags,positional};}const get=(input,key,fallback)=>input.values.get(key)??fallback;const print=data=>process.stdout.write(`${JSON.stringify(data,null,2)}\n`);const csv=rows=>["category,key,before,after,status",...rows.map(row=>[row.category,row.key,row.before,row.after,row.status].map(value=>JSON.stringify(value??"")).join(","))].join("\n");

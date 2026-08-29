@@ -1,3 +1,10 @@
+/*
+ * ============================================================
+ * FILE: dashboard.mjs
+ * PURPOSE: Builds System Change Tracker's dashboard view model, summary presentation, and interactive HTML report.
+ * ============================================================
+ */
+
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, character => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
