@@ -42,7 +42,7 @@ pnpm check
 pnpm demo
 ```
 
-Tests cover normalization, masking, ignore rules, diff classifications, persistence, and safe export representation. The included fixture is synthetic.
+Tests cover normalization, masking, ignore rules, diff classifications, atomic persistence, and safe export representation. CSV escapes quote characters and protects spreadsheet cells from formula interpretation; JSON remains the exact text representation. The included fixture is synthetic.
 
 ## License
 
